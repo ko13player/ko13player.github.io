@@ -1,0 +1,1628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Year-End Outing — Dec 30, 2026</title>
+
+  <!-- Google Fonts: Cormorant Garamond (Editorial Serif) & Plus Jakarta Sans (Clean Modern Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Canvas Confetti & html2canvas -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+  <style>
+    :root {
+      --bg-linen: #F5F1EA;
+      --bg-sand: #ECE5DA;
+      --surface: #FCFBF8;
+      --surface-soft: #F7F3EC;
+      --ink: #24211E;
+      --ink-muted: #726A63;
+      --accent: #2F3E35;         /* Deep editorial olive-charcoal */
+      --accent-hover: #222E27;
+      --terracotta: #A86448;     /* Warm muted terracotta */
+      --terracotta-soft: #F6ECE6;
+      --sage-soft: #EAEFE9;
+      --sage-ink: #354A3B;
+      --border: #E4DCD1;
+      --border-strong: #CFC4B6;
+      --radius: 20px;
+      --shadow-sm: 0 2px 10px rgba(36, 33, 30, 0.04);
+      --shadow-card: 0 14px 38px rgba(36, 33, 30, 0.08), 0 2px 8px rgba(36, 33, 30, 0.03);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(145deg, var(--bg-linen) 0%, var(--bg-sand) 100%);
+      color: var(--ink);
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      position: relative;
+    }
+
+    /* Subtle Ambient Warmth */
+    .bg-blob {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(70px);
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.45;
+    }
+    .blob-1 { width: 300px; height: 300px; background: #E4D7C5; top: -70px; left: -60px; }
+    .blob-2 { width: 320px; height: 320px; background: #DCE3DB; bottom: -80px; right: -60px; }
+
+    /* Main Container */
+    #app-container {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 430px;
+      min-height: min(670px, calc(100dvh - 32px));
+      max-height: calc(100dvh - 32px);
+      background: rgba(252, 251, 248, 0.96);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Progress Bar Dots */
+    .step-indicator {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 7px;
+      padding-top: 18px;
+      padding-bottom: 8px;
+      flex-shrink: 0;
+    }
+    .step-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 10px;
+      background: var(--border);
+      transition: all 0.35s ease;
+    }
+    .step-dot.active { width: 24px; background: var(--accent); }
+    .step-dot.completed { background: var(--terracotta); opacity: 0.65; }
+
+    /* Step Views */
+    .step-view {
+      display: none;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
+      padding: 14px 22px 22px;
+      animation: fadeIn 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .step-view.active { display: flex !important; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .serif {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    /* ===================================================
+       STEP 1: EDITORIAL INVITATION COVER
+       =================================================== */
+    #step-1 {
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+    }
+
+    .date-kicker {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      padding: 6px 14px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface-soft);
+      margin-bottom: 18px;
+    }
+
+    .crest-container {
+      width: 144px;
+      height: 144px;
+      margin: 0 auto 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .invite-heading {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1.16;
+      color: var(--ink);
+      margin-bottom: 12px;
+      padding: 0 6px;
+      letter-spacing: -0.01em;
+    }
+
+    .invite-subtext {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      margin-bottom: 20px;
+      line-height: 1.55;
+      padding: 0 10px;
+    }
+
+    .family-note-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--sage-ink);
+      background: var(--sage-soft);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .dodge-bubble {
+      min-height: 26px;
+      margin-bottom: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--terracotta);
+      background: var(--terracotta-soft);
+      border: 1px solid #E8D2C5;
+      padding: 4px 14px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      opacity: 0;
+      transform: scale(0.95);
+      transition: all 0.22s ease;
+    }
+    .dodge-bubble.visible { opacity: 1; transform: scale(1); }
+
+    .button-arena {
+      position: relative;
+      width: 100%;
+      height: 76px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .btn-action {
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      border-radius: 14px;
+      padding: 13px 28px;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s ease;
+      touch-action: manipulation;
+    }
+
+    .btn-yes {
+      position: relative;
+      background: var(--accent);
+      color: #FCFBF8;
+      box-shadow: 0 6px 18px rgba(47, 62, 53, 0.22);
+      z-index: 2;
+    }
+    .btn-yes:hover { background: var(--accent-hover); transform: translateY(-1px); }
+    .btn-yes:active { transform: scale(0.98); }
+
+    .btn-no {
+      position: relative;
+      background: var(--surface);
+      color: var(--ink-muted);
+      border: 1px solid var(--border-strong);
+      padding: 13px 24px;
+      white-space: nowrap;
+      z-index: 5;
+      transition: left 0.22s cubic-bezier(0.2, 0.8, 0.2, 1),
+                  top 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+      will-change: left, top;
+    }
+
+    /* ===================================================
+       STEP 2: ACTIVITY SELECTION
+       =================================================== */
+    .step-header {
+      text-align: center;
+      margin-bottom: 14px;
+      flex-shrink: 0;
+    }
+    .step-header .eyebrow {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 3px;
+    }
+    .step-header h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.18;
+      margin-bottom: 4px;
+    }
+    .step-header p {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .scroll-area {
+      flex: 1;
+      overflow-y: auto;
+      padding-right: 4px;
+      margin-right: -4px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      padding-bottom: 10px;
+    }
+    .scroll-area::-webkit-scrollbar { width: 4px; }
+    .scroll-area::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 4px; }
+
+    .choice-card {
+      width: 100%;
+      text-align: left;
+      font-family: inherit;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px 16px;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      transition: all 0.2s ease;
+      touch-action: manipulation;
+    }
+    .choice-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 22px rgba(36, 33, 30, 0.07);
+    }
+    .choice-card:active { transform: scale(0.99); }
+
+    .choice-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .num-pottery { background: var(--terracotta-soft); color: var(--terracotta); }
+    .num-perfume { background: #EFEBF4; color: #57456E; }
+    .num-chill { background: var(--sage-soft); color: var(--sage-ink); }
+
+    .choice-body { flex: 1; min-width: 0; }
+
+    .choice-tag {
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ink-muted);
+      margin-bottom: 3px;
+      display: block;
+    }
+
+    .choice-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+
+    .choice-desc {
+      font-size: 0.78rem;
+      font-weight: 400;
+      color: var(--ink-muted);
+      line-height: 1.45;
+      margin-bottom: 9px;
+    }
+
+    .choice-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .meta-pill {
+      font-size: 0.7rem;
+      font-weight: 600;
+      background: var(--surface-soft);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .choice-arrow {
+      align-self: center;
+      font-size: 1.15rem;
+      color: var(--ink-muted);
+      flex-shrink: 0;
+    }
+
+    .editorial-note {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 14px;
+      text-align: center;
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+    .editorial-note strong { color: var(--ink); font-weight: 700; }
+
+    /* ===================================================
+       STEP 3: DETAILS, VIDEO & OPTIONS
+       =================================================== */
+    .detail-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      flex-shrink: 0;
+    }
+
+    .btn-back {
+      font-family: inherit;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.18s ease;
+    }
+    .btn-back:hover { border-color: var(--border-strong); }
+
+    .detail-date-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+    }
+
+    .detail-hero {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px 16px;
+    }
+
+    .detail-hero-sub {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 3px;
+    }
+    .detail-hero-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+    .detail-story {
+      font-size: 0.8rem;
+      font-weight: 400;
+      color: var(--ink-muted);
+      line-height: 1.55;
+      margin-bottom: 12px;
+    }
+
+    .info-chips-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .info-chip {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+    .info-chip-label {
+      font-size: 0.62rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      margin-bottom: 2px;
+    }
+    .info-chip-val {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* Video Card */
+    .video-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 14px;
+    }
+    .video-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+    .video-actions { display: flex; gap: 8px; }
+    .btn-video-link {
+      flex: 1;
+      text-decoration: none;
+      font-family: inherit;
+      background: var(--accent);
+      color: #FCFBF8;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 10px 12px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-video-toggle {
+      font-family: inherit;
+      background: var(--surface-soft);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 10px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .video-embed-wrap {
+      margin-top: 10px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #1A1817;
+      border: 1px solid var(--border);
+      display: none;
+    }
+    .video-embed-wrap.open { display: block; }
+    .video-embed-wrap iframe { width: 100%; height: 350px; border: none; display: block; }
+    .video-embed-hint {
+      font-size: 0.68rem;
+      color: var(--ink-muted);
+      margin-top: 6px;
+      text-align: center;
+    }
+
+    /* Form Sections */
+    .form-section {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 13px 14px;
+    }
+    .section-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: 9px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .section-title span.badge-num {
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      background: var(--surface-soft);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+      font-size: 0.68rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pill-grid { display: grid; gap: 8px; }
+    .pill-grid-2 { grid-template-columns: repeat(2, 1fr); }
+    .pill-grid-1 { grid-template-columns: 1fr; }
+
+    .option-pill {
+      font-family: inherit;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      touch-action: manipulation;
+      text-align: left;
+    }
+    .option-pill.center { justify-content: center; text-align: center; }
+    .option-pill:hover { border-color: var(--border-strong); }
+    .option-pill.selected {
+      background: var(--sage-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .pill-price {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--terracotta);
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .confirm-btn-box {
+      margin-top: 8px;
+      padding-top: 6px;
+      flex-shrink: 0;
+    }
+    .btn-confirm {
+      width: 100%;
+      background: var(--accent);
+      color: #FCFBF8;
+      border: none;
+      border-radius: 14px;
+      padding: 14px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 6px 18px rgba(47, 62, 53, 0.22);
+      transition: all 0.2s ease;
+    }
+    .btn-confirm:disabled {
+      background: #DED7CD;
+      color: #968E85;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+    .btn-confirm:not(:disabled):hover { background: var(--accent-hover); }
+
+    /* ===================================================
+       STEP 4: EDITORIAL INVITATION PASS
+       =================================================== */
+    #step-4 {
+      align-items: center;
+      overflow-y: auto;
+      padding-bottom: 18px;
+    }
+
+    .congrats-pill {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--sage-ink);
+      background: var(--sage-soft);
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    #invitation-card {
+      width: 100%;
+      border-radius: 18px;
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      position: relative;
+      background: #FCFBF8;
+    }
+
+    .ticket-header {
+      background: var(--accent);
+      color: #FCFBF8;
+      padding: 18px 18px 16px;
+      text-align: center;
+      border-bottom: 1px dashed rgba(252, 251, 248, 0.25);
+      position: relative;
+    }
+
+    .ticket-punch-left, .ticket-punch-right {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      background: var(--surface);
+      border-radius: 50%;
+      bottom: -9px;
+      z-index: 5;
+    }
+    .ticket-punch-left { left: -9px; }
+    .ticket-punch-right { right: -9px; }
+
+    .ticket-status-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .status-badge {
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: rgba(252, 251, 248, 0.16);
+      color: #E8F3EB;
+      border: 1px solid rgba(252, 251, 248, 0.28);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .ticket-code { font-size: 0.65rem; font-weight: 600; color: rgba(252, 251, 248, 0.72); letter-spacing: 0.1em; }
+
+    .ticket-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      line-height: 1.15;
+    }
+    .ticket-subtitle {
+      font-size: 0.76rem;
+      color: rgba(252, 251, 248, 0.8);
+      font-weight: 500;
+      margin-top: 4px;
+      letter-spacing: 0.04em;
+    }
+
+    .ticket-body {
+      padding: 16px 16px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .ticket-detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .ticket-cell {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+    }
+    .ticket-cell-full { grid-column: span 2; }
+
+    .cell-label {
+      font-size: 0.62rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      margin-bottom: 3px;
+    }
+    .cell-value { font-size: 0.84rem; font-weight: 700; color: var(--ink); line-height: 1.3; }
+    .cell-value-highlight { color: var(--terracotta); }
+
+    .ticket-footer-note {
+      text-align: center;
+      padding: 10px 12px;
+      background: #FFFFFF;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .note-text {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .ticket-barcode-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 4px;
+    }
+    .barcode-svg { width: 150px; height: 24px; opacity: 0.55; }
+    .barcode-caption { font-size: 0.6rem; letter-spacing: 0.16em; color: var(--ink-muted); margin-top: 4px; }
+
+    .actions-group {
+      width: 100%;
+      margin-top: 12px;
+      display: flex;
+      gap: 10px;
+    }
+    .btn-action-alt {
+      flex: 1;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      border-radius: 12px;
+      padding: 12px 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: none;
+      transition: all 0.18s ease;
+    }
+    .btn-save {
+      background: var(--surface-soft);
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+    }
+    .btn-share {
+      background: var(--accent);
+      color: #FCFBF8;
+      box-shadow: 0 6px 16px rgba(47, 62, 53, 0.2);
+    }
+    .btn-change-plan {
+      margin-top: 10px;
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .toast-popup {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(50px);
+      background: var(--ink);
+      color: #FCFBF8;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s ease;
+    }
+    .toast-popup.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <div class="bg-blob blob-1"></div>
+  <div class="bg-blob blob-2"></div>
+
+  <main id="app-container">
+
+    <header class="step-indicator" aria-label="Progress">
+      <div id="dot-1" class="step-dot active"></div>
+      <div id="dot-2" class="step-dot"></div>
+      <div id="dot-3" class="step-dot"></div>
+      <div id="dot-4" class="step-dot"></div>
+    </header>
+
+    <!-- ========================================== -->
+    <!-- STEP 1: INVITATION COVER                   -->
+    <!-- ========================================== -->
+    <section id="step-1" class="step-view active" aria-labelledby="step1-title">
+      <div class="date-kicker">Wednesday • Dec 30, 2026</div>
+
+      <div class="crest-container">
+        <!-- Refined Minimalist Line-Art Botanical & Ceramic Crest -->
+        <svg viewBox="0 0 160 160" width="144" height="144" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="80" cy="80" r="70" stroke="#D8CEC0" stroke-width="1.2"/>
+          <circle cx="80" cy="80" r="62" stroke="#E7DFD3" stroke-width="1" stroke-dasharray="3 4"/>
+          <!-- Minimal Ceramic Vessel Silhouette -->
+          <path d="M56 62 C52 78, 50 100, 58 109 C63 114, 75 114, 80 109 C88 100, 86 78, 82 62 Z" fill="#F6ECE6" stroke="#A86448" stroke-width="1.8"/>
+          <ellipse cx="69" cy="62" rx="13" ry="3.5" fill="#EFE0D6" stroke="#A86448" stroke-width="1.5"/>
+          <!-- Minimal Perfume Flacon Silhouette -->
+          <rect x="92" y="52" width="12" height="9" rx="2" fill="#EAEFE9" stroke="#2F3E35" stroke-width="1.5"/>
+          <rect x="82" y="67" width="32" height="44" rx="7" fill="#FCFBF8" stroke="#2F3E35" stroke-width="1.8"/>
+          <line x1="98" y1="61" x2="98" y2="67" stroke="#2F3E35" stroke-width="1.5"/>
+          <rect x="88" y="81" width="20" height="14" rx="2" fill="#EAEFE9" stroke="#2F3E35" stroke-width="1"/>
+          <!-- Botanical Leaf Sprig -->
+          <path d="M69 62 C68 48, 72 38, 79 31" stroke="#2F3E35" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M72 47 C64 45, 60 39, 64 35 C69 35, 73 41, 72 47 Z" fill="#DCE5DC" stroke="#2F3E35" stroke-width="1.2"/>
+          <path d="M75 40 C82 37, 88 39, 86 45 C81 47, 76 44, 75 40 Z" fill="#DCE5DC" stroke="#2F3E35" stroke-width="1.2"/>
+        </svg>
+      </div>
+
+      <h1 id="step1-title" class="invite-heading">
+        Shall we spend Dec 30<br>out together?
+      </h1>
+      <p class="invite-subtext">
+        A hands-on pottery or perfume workshop — or simply a relaxed day out to unwind before the new year.
+      </p>
+
+      <div class="family-note-pill">
+        Family members are very welcome to join too
+      </div>
+
+      <div id="dodge-toast" class="dodge-bubble">
+        <span id="dodge-text">Take a quick look at the options first!</span>
+      </div>
+
+      <div class="button-arena" id="button-arena">
+        <button id="btn-yes" class="btn-action btn-yes" type="button">
+          Sounds Good
+        </button>
+        <button id="btn-no" class="btn-action btn-no" type="button">
+          Maybe Not
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- STEP 2: CHOOSE AN EXPERIENCE               -->
+    <!-- ========================================== -->
+    <section id="step-2" class="step-view" aria-labelledby="step2-title">
+      <header class="step-header">
+        <div class="eyebrow">Wednesday, Dec 30, 2026</div>
+        <h2 id="step2-title">Choose Your Plan</h2>
+        <p>Select an option below to view full details &amp; preview videos</p>
+      </header>
+
+      <div class="scroll-area">
+        <!-- Option 1: Din 39 Pottery Studio -->
+        <button type="button" class="choice-card" data-activity="pottery">
+          <div class="choice-num num-pottery">01</div>
+          <div class="choice-body">
+            <span class="choice-tag">Ceramic Workshop</span>
+            <div class="choice-title">Din 39 Pottery Studio</div>
+            <div class="choice-desc">A relaxing 2-hour ceramic session — choose painting, hand-building, or wheel throwing.</div>
+            <div class="choice-meta">
+              <span class="meta-pill">2 hrs</span>
+              <span class="meta-pill">690 – 1,290 THB</span>
+              <span class="meta-pill">46.2 km (~1 hr)</span>
+              <span class="meta-pill">Video Preview</span>
+            </div>
+          </div>
+          <div class="choice-arrow">›</div>
+        </button>
+
+        <!-- Option 2: ThaiScent -->
+        <button type="button" class="choice-card" data-activity="perfume">
+          <div class="choice-num num-perfume">02</div>
+          <div class="choice-body">
+            <span class="choice-tag">Basic Perfume Workshop</span>
+            <div class="choice-title">ThaiScent Studio</div>
+            <div class="choice-desc">Explore fragrance structures across 40+ scents and blend your own signature perfume to take home.</div>
+            <div class="choice-meta">
+              <span class="meta-pill">3 hrs</span>
+              <span class="meta-pill">1,680 THB</span>
+              <span class="meta-pill">22.2 km (~45 min)</span>
+              <span class="meta-pill">Video Preview</span>
+            </div>
+          </div>
+          <div class="choice-arrow">›</div>
+        </button>
+
+        <!-- Option 3: Relaxed Day Out -->
+        <button type="button" class="choice-card" data-activity="chill">
+          <div class="choice-num num-chill">03</div>
+          <div class="choice-body">
+            <span class="choice-tag">No Workshop • Easygoing</span>
+            <div class="choice-title">A Relaxed Day Out Instead</div>
+            <div class="choice-desc">Not in the mood for a workshop? Totally fine — we can simply take it easy, visit a nice spot, grab great coffee, and unwind.</div>
+            <div class="choice-meta">
+              <span class="meta-pill">Morning 08:30 / 10:00</span>
+              <span class="meta-pill">Flexible Plan</span>
+            </div>
+          </div>
+          <div class="choice-arrow">›</div>
+        </button>
+
+        <div class="editorial-note">
+          <strong>Family is welcome to join</strong> any of these plans — feel free to browse the details and pick whatever feels best for the day.
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- STEP 3: DETAILS, VIDEO & PREFERENCES       -->
+    <!-- ========================================== -->
+    <section id="step-3" class="step-view" aria-labelledby="detail-title">
+      <div class="detail-topbar">
+        <button type="button" id="btn-back-to-2" class="btn-back">← All Options</button>
+        <span class="detail-date-tag">Dec 30, 2026</span>
+      </div>
+
+      <div class="scroll-area" id="detail-scroll-area">
+        <div class="detail-hero">
+          <div class="detail-hero-sub" id="detail-sub">Ceramic Workshop</div>
+          <div class="detail-hero-title" id="detail-title">Din 39 Pottery Studio</div>
+          <p class="detail-story" id="detail-story"></p>
+          <div class="info-chips-grid" id="detail-chips"></div>
+        </div>
+
+        <!-- Video Preview Card -->
+        <div class="video-card" id="video-section">
+          <div class="video-label">Studio Preview Video</div>
+          <div class="video-actions">
+            <a id="video-direct-link" class="btn-video-link" href="#" target="_blank" rel="noopener noreferrer">
+              ▶ Watch Facebook Reel
+            </a>
+            <button type="button" id="btn-toggle-embed" class="btn-video-toggle">
+              Preview Here
+            </button>
+          </div>
+          <div class="video-embed-wrap" id="video-embed-wrap">
+            <iframe id="video-iframe" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen="true"></iframe>
+          </div>
+          <div class="video-embed-hint">If the inline player doesn't load on mobile, use "Watch Facebook Reel".</div>
+        </div>
+
+        <!-- Option 1: Activity Type / Mood -->
+        <div class="form-section" id="sub-option-1-section">
+          <div class="section-title">
+            <span class="badge-num">1</span>
+            <span id="sub-option-1-title">Choose Activity</span>
+          </div>
+          <div class="pill-grid pill-grid-1" id="sub-option-1-grid"></div>
+        </div>
+
+        <!-- Option 2: Session Time -->
+        <div class="form-section" id="sub-option-2-section">
+          <div class="section-title">
+            <span class="badge-num">2</span>
+            <span id="sub-option-2-title">Select Time</span>
+          </div>
+          <div class="pill-grid pill-grid-2" id="sub-option-2-grid"></div>
+        </div>
+
+        <!-- Option 3: Who's Joining (Family Welcome!) -->
+        <div class="form-section">
+          <div class="section-title">
+            <span class="badge-num">3</span>
+            <span>Who's Joining?</span>
+          </div>
+          <div class="pill-grid pill-grid-2" id="guest-option-grid">
+            <button type="button" class="option-pill center" data-guest="Just the Two of Us">
+              Just the Two of Us
+            </button>
+            <button type="button" class="option-pill center" data-guest="With Family (All Welcome)">
+              With Family
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="confirm-btn-box">
+        <button id="btn-confirm-plan" class="btn-confirm" type="button" disabled>
+          Confirm This Plan
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- STEP 4: EDITORIAL INVITATION PASS          -->
+    <!-- ========================================== -->
+    <section id="step-4" class="step-view" aria-labelledby="step4-title">
+      <div class="congrats-pill">Itinerary Confirmed</div>
+
+      <article id="invitation-card" aria-label="Year-End Outing Pass">
+        <div class="ticket-header">
+          <div class="ticket-punch-left"></div>
+          <div class="ticket-punch-right"></div>
+
+          <div class="ticket-status-row">
+            <span class="ticket-code">DEC 30 • 2026</span>
+            <span class="status-badge">CONFIRMED</span>
+          </div>
+
+          <h3 id="step4-title" class="ticket-title">Year-End Outing Pass</h3>
+          <p class="ticket-subtitle" id="ticket-subtitle">Ceramic Workshop</p>
+        </div>
+
+        <div class="ticket-body">
+          <div class="ticket-detail-grid">
+            <div class="ticket-cell">
+              <div class="cell-label">Date</div>
+              <div class="cell-value">Wed, Dec 30, 2026</div>
+            </div>
+
+            <div class="ticket-cell">
+              <div class="cell-label">Time</div>
+              <div class="cell-value" id="card-time-val">10:00 – 12:00</div>
+            </div>
+
+            <div class="ticket-cell ticket-cell-full">
+              <div class="cell-label">Destination</div>
+              <div class="cell-value cell-value-highlight" id="card-place-val">Din 39 Pottery Studio</div>
+            </div>
+
+            <div class="ticket-cell ticket-cell-full">
+              <div class="cell-label">Selected Plan</div>
+              <div class="cell-value" id="card-option-val">Wheel Throwing (1,290 THB)</div>
+            </div>
+
+            <div class="ticket-cell">
+              <div class="cell-label">Travel</div>
+              <div class="cell-value" id="card-travel-val">46.2 km (~1 hr)</div>
+            </div>
+
+            <div class="ticket-cell">
+              <div class="cell-label">Guests</div>
+              <div class="cell-value" id="card-guests-val">Just the Two of Us</div>
+            </div>
+          </div>
+
+          <div class="ticket-footer-note">
+            <div class="note-text" id="card-quote">"Looking forward to a wonderful day together."</div>
+          </div>
+
+          <div class="ticket-barcode-area">
+            <svg class="barcode-svg" viewBox="0 0 160 24" fill="#24211E">
+              <rect x="0" y="0" width="3" height="24"/>
+              <rect x="6" y="0" width="2" height="24"/>
+              <rect x="11" y="0" width="5" height="24"/>
+              <rect x="19" y="0" width="2" height="24"/>
+              <rect x="24" y="0" width="4" height="24"/>
+              <rect x="31" y="0" width="2" height="24"/>
+              <rect x="36" y="0" width="6" height="24"/>
+              <rect x="45" y="0" width="2" height="24"/>
+              <rect x="50" y="0" width="3" height="24"/>
+              <rect x="56" y="0" width="5" height="24"/>
+              <rect x="64" y="0" width="2" height="24"/>
+              <rect x="69" y="0" width="4" height="24"/>
+              <rect x="76" y="0" width="2" height="24"/>
+              <rect x="81" y="0" width="6" height="24"/>
+              <rect x="90" y="0" width="2" height="24"/>
+              <rect x="95" y="0" width="4" height="24"/>
+              <rect x="102" y="0" width="2" height="24"/>
+              <rect x="107" y="0" width="5" height="24"/>
+              <rect x="115" y="0" width="2" height="24"/>
+              <rect x="120" y="0" width="3" height="24"/>
+              <rect x="126" y="0" width="6" height="24"/>
+              <rect x="135" y="0" width="2" height="24"/>
+              <rect x="140" y="0" width="4" height="24"/>
+              <rect x="147" y="0" width="2" height="24"/>
+              <rect x="152" y="0" width="5" height="24"/>
+            </svg>
+            <span class="barcode-caption">DEC 30, 2026 • RESERVED WITH CARE</span>
+          </div>
+        </div>
+      </article>
+
+      <div class="actions-group">
+        <button id="btn-save-card" class="btn-action-alt btn-save" type="button">
+          Save Card
+        </button>
+        <button id="btn-share-card" class="btn-action-alt btn-share" type="button">
+          Share Invite
+        </button>
+      </div>
+      <button id="btn-change-plan" class="btn-change-plan" type="button">
+        Explore the other options again
+      </button>
+    </section>
+
+  </main>
+
+  <div id="toast-popup" class="toast-popup" role="status" aria-live="polite">
+    Saved to your device.
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const ACTIVITIES = {
+        pottery: {
+          id: 'pottery',
+          title: 'Din 39 Pottery Studio',
+          subtitle: 'Ceramic Workshop',
+          story: 'A calm, hands-on 2-hour ceramic studio session where we can craft something personal together. Choose from ceramic painting, hand-building, or wheel throwing.',
+          chips: [
+            { label: 'Duration', value: '2 hours' },
+            { label: 'Travel from Home', value: '46.2 km (~1 hr)' },
+            { label: 'Price Range', value: '690 – 1,290 THB' },
+            { label: 'Sessions', value: '10:00 or 13:00' }
+          ],
+          videoUrl: 'https://www.facebook.com/reel/2720644171725001',
+          embedUrl: 'https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F2720644171725001&show_text=false&t=0',
+          option1Title: 'Choose Your Ceramic Activity',
+          options1: [
+            { label: 'Ceramic Painting', value: 'Ceramic Painting (690 THB)', price: '690 THB' },
+            { label: 'Hand-Building', value: 'Hand-Building (990 THB)', price: '990 THB' },
+            { label: 'Wheel Throwing', value: 'Wheel Throwing (1,290 THB)', price: '1,290 THB' }
+          ],
+          option2Title: 'Select Session Round',
+          options2: [
+            { label: 'Round 1 · 10:00 – 12:00', value: '10:00 – 12:00' },
+            { label: 'Round 2 · 13:00 – 15:00', value: '13:00 – 15:00' }
+          ],
+          travelShort: '46.2 km (~1 hr)',
+          quote: '"Looking forward to a calm, creative afternoon at the studio."'
+        },
+        perfume: {
+          id: 'perfume',
+          title: 'ThaiScent Studio',
+          subtitle: 'Basic Perfume Workshop',
+          story: 'Learn the fundamentals of perfumery, understand fragrance structures, and experience over 40 distinct scents. Test, explore, and blend your own signature fragrance — includes one custom perfume bottle to take home.',
+          chips: [
+            { label: 'Duration', value: '3 hours' },
+            { label: 'Travel from Home', value: '22.2 km (~45 min)' },
+            { label: 'Price', value: '1,680 THB (incl. 1 bottle)' },
+            { label: 'Session', value: '13:30 – 16:30' }
+          ],
+          videoUrl: 'https://www.facebook.com/reel/1982872162657482',
+          embedUrl: 'https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1982872162657482&show_text=false&t=0',
+          option1Title: 'Workshop Package',
+          options1: [
+            { label: 'Basic Perfume Workshop (40+ scents + 1 bottle)', value: 'Basic Perfume Workshop (1,680 THB)', price: '1,680 THB', autoSelect: true }
+          ],
+          option2Title: 'Session Time',
+          options2: [
+            { label: '13:30 – 16:30 (3 hrs)', value: '13:30 – 16:30', autoSelect: true }
+          ],
+          travelShort: '22.2 km (~45 min)',
+          quote: '"Excited to explore 40+ scents and blend our own signature fragrances."'
+        },
+        chill: {
+          id: 'chill',
+          title: 'A Relaxed Day Out',
+          subtitle: 'No Workshop • Unhurried & Easygoing',
+          story: 'If a workshop doesn\'t feel right this time, no problem at all. We can simply head out for a relaxing day — enjoy good coffee, explore a scenic spot, have a nice meal, and unwind before the new year. Family is warmly welcome too.',
+          chips: [
+            { label: 'Pace', value: 'Relaxed & Unhurried' },
+            { label: 'Departure', value: '08:30 or 10:00' },
+            { label: 'Company', value: 'Just Us or With Family' },
+            { label: 'Itinerary', value: 'Flexible & Spontaneous' }
+          ],
+          videoUrl: null,
+          embedUrl: null,
+          option1Title: 'Pick Your Preferred Vibe',
+          options1: [
+            { label: 'Specialty Coffee & Quiet Café Hopping', value: 'Specialty Coffee & Café Hopping', price: 'Relaxed' },
+            { label: 'Scenic Day Trip & Nature Stroll', value: 'Scenic Day Trip & Nature Stroll', price: 'Outdoors' },
+            { label: 'Good Food & Easy Weekend Stroll', value: 'Good Food & Easy Stroll', price: 'Casual' }
+          ],
+          option2Title: 'Preferred Start Time',
+          options2: [
+            { label: 'Morning · 08:30', value: 'Morning (08:30)' },
+            { label: 'Late Morning · 10:00', value: 'Late Morning (10:00)' }
+          ],
+          travelShort: 'Flexible',
+          quote: '"No rush, no fixed schedule — just good company and a great day out."'
+        }
+      };
+
+      const state = {
+        currentStep: 1,
+        activityId: null,
+        selectedOption1: null,
+        selectedOption2: null,
+        selectedGuests: 'Just the Two of Us',
+        dodgeCount: 0
+      };
+
+      const playfulDodgeMessages = [
+        "Take a quick peek at the plans first!",
+        "Family is welcome to come along too.",
+        "Even a relaxed coffee outing is on the menu.",
+        "Dec 30 deserves a nice day out."
+      ];
+
+      // --- DOM REFERENCES ---
+      const appContainer = document.getElementById('app-container');
+      const steps = [null, document.getElementById('step-1'), document.getElementById('step-2'), document.getElementById('step-3'), document.getElementById('step-4')];
+      const dots = [null, document.getElementById('dot-1'), document.getElementById('dot-2'), document.getElementById('dot-3'), document.getElementById('dot-4')];
+
+      const btnYes = document.getElementById('btn-yes');
+      const btnNo = document.getElementById('btn-no');
+      const dodgeToast = document.getElementById('dodge-toast');
+      const dodgeText = document.getElementById('dodge-text');
+
+      const btnBackTo2 = document.getElementById('btn-back-to-2');
+      const detailScroll = document.getElementById('detail-scroll-area');
+      const detailTitle = document.getElementById('detail-title');
+      const detailSub = document.getElementById('detail-sub');
+      const detailStory = document.getElementById('detail-story');
+      const detailChips = document.getElementById('detail-chips');
+
+      const videoSection = document.getElementById('video-section');
+      const videoDirectLink = document.getElementById('video-direct-link');
+      const btnToggleEmbed = document.getElementById('btn-toggle-embed');
+      const videoEmbedWrap = document.getElementById('video-embed-wrap');
+      const videoIframe = document.getElementById('video-iframe');
+
+      const sub1Title = document.getElementById('sub-option-1-title');
+      const sub1Grid = document.getElementById('sub-option-1-grid');
+      const sub2Title = document.getElementById('sub-option-2-title');
+      const sub2Grid = document.getElementById('sub-option-2-grid');
+      const guestGrid = document.getElementById('guest-option-grid');
+      const btnConfirmPlan = document.getElementById('btn-confirm-plan');
+
+      const ticketSubtitle = document.getElementById('ticket-subtitle');
+      const cardTimeVal = document.getElementById('card-time-val');
+      const cardPlaceVal = document.getElementById('card-place-val');
+      const cardOptionVal = document.getElementById('card-option-val');
+      const cardTravelVal = document.getElementById('card-travel-val');
+      const cardGuestsVal = document.getElementById('card-guests-val');
+      const cardQuote = document.getElementById('card-quote');
+      const invitationCard = document.getElementById('invitation-card');
+
+      const btnSaveCard = document.getElementById('btn-save-card');
+      const btnShareCard = document.getElementById('btn-share-card');
+      const btnChangePlan = document.getElementById('btn-change-plan');
+      const toastPopup = document.getElementById('toast-popup');
+
+      function showToast(msg) {
+        toastPopup.textContent = msg;
+        toastPopup.classList.add('show');
+        setTimeout(() => toastPopup.classList.remove('show'), 2600);
+      }
+
+      function goToStep(stepNum) {
+        state.currentStep = stepNum;
+        for (let i = 1; i <= 4; i++) {
+          steps[i].classList.toggle('active', i === stepNum);
+          dots[i].classList.remove('active', 'completed');
+          if (i < stepNum) dots[i].classList.add('completed');
+          if (i === stepNum) dots[i].classList.add('active');
+        }
+        if (stepNum !== 3) {
+          videoEmbedWrap.classList.remove('open');
+          videoIframe.src = '';
+          btnToggleEmbed.textContent = 'Preview Here';
+        }
+      }
+
+      function launchConfetti() {
+        if (typeof confetti !== 'function') return;
+        const defaults = {
+          origin: { y: 0.68 },
+          colors: ['#2F3E35', '#A86448', '#D8C7B2', '#8FA395', '#F6F2EC']
+        };
+        confetti(Object.assign({}, defaults, { particleCount: 55, spread: 60, startVelocity: 38 }));
+        confetti(Object.assign({}, defaults, { particleCount: 45, spread: 100, decay: 0.92, scalar: 0.85 }));
+      }
+
+      // --- STEP 1: SUBTLE DODGING BUTTON ---
+      let isNoButtonAbsolute = false;
+
+      function dodgeNoButton(e) {
+        if (e && e.cancelable) e.preventDefault();
+        state.dodgeCount++;
+        dodgeText.textContent = playfulDodgeMessages[(state.dodgeCount - 1) % playfulDodgeMessages.length];
+        dodgeToast.classList.add('visible');
+
+        const containerRect = appContainer.getBoundingClientRect();
+        const btnRect = btnNo.getBoundingClientRect();
+        const yesRect = btnYes.getBoundingClientRect();
+        const btnWidth = btnRect.width || 100;
+        const btnHeight = btnRect.height || 44;
+        const pad = 16;
+        const minX = pad;
+        const maxX = Math.max(pad + 10, containerRect.width - btnWidth - pad);
+        const minY = 60;
+        const maxY = Math.max(minY + 10, containerRect.height - btnHeight - pad);
+
+        let randomX, randomY, attempts = 0, overlaps = false;
+        do {
+          randomX = Math.floor(minX + Math.random() * (maxX - minX));
+          randomY = Math.floor(minY + Math.random() * (maxY - minY));
+          const yesRelX = yesRect.left - containerRect.left;
+          const yesRelY = yesRect.top - containerRect.top;
+          const buffer = 36;
+          overlaps = (
+            randomX < yesRelX + yesRect.width + buffer &&
+            randomX + btnWidth + buffer > yesRelX &&
+            randomY < yesRelY + yesRect.height + buffer &&
+            randomY + btnHeight + buffer > yesRelY
+          );
+          attempts++;
+        } while (overlaps && attempts < 15);
+
+        if (!isNoButtonAbsolute) {
+          isNoButtonAbsolute = true;
+          btnNo.style.position = 'absolute';
+          appContainer.appendChild(btnNo);
+        }
+        btnNo.style.left = `${randomX}px`;
+        btnNo.style.top = `${randomY}px`;
+      }
+
+      btnNo.addEventListener('mouseenter', dodgeNoButton);
+      btnNo.addEventListener('touchstart', dodgeNoButton, { passive: false });
+      btnNo.addEventListener('pointerdown', dodgeNoButton);
+      btnNo.addEventListener('click', dodgeNoButton);
+
+      btnYes.addEventListener('click', function () {
+        launchConfetti();
+        btnNo.style.display = 'none';
+        goToStep(2);
+      });
+
+      // --- GUEST SELECTION ---
+      function setGuestSelection(val) {
+        state.selectedGuests = val;
+        guestGrid.querySelectorAll('.option-pill').forEach(btn => {
+          btn.classList.toggle('selected', btn.getAttribute('data-guest') === val);
+        });
+      }
+
+      guestGrid.querySelectorAll('.option-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          setGuestSelection(btn.getAttribute('data-guest'));
+          updateConfirmState();
+        });
+      });
+
+      // --- STEP 2 -> STEP 3 ---
+      function updateConfirmState() {
+        btnConfirmPlan.disabled = !(state.activityId && state.selectedOption1 && state.selectedOption2 && state.selectedGuests);
+      }
+
+      function openActivityDetail(actId) {
+        const act = ACTIVITIES[actId];
+        if (!act) return;
+
+        state.activityId = actId;
+        state.selectedOption1 = null;
+        state.selectedOption2 = null;
+        setGuestSelection(state.selectedGuests || 'Just the Two of Us');
+
+        detailTitle.textContent = act.title;
+        detailSub.textContent = act.subtitle;
+        detailStory.textContent = act.story;
+
+        detailChips.innerHTML = act.chips.map(c => `
+          <div class="info-chip">
+            <div class="info-chip-label">${c.label}</div>
+            <div class="info-chip-val">${c.value}</div>
+          </div>
+        `).join('');
+
+        videoEmbedWrap.classList.remove('open');
+        videoIframe.src = '';
+        btnToggleEmbed.textContent = 'Preview Here';
+        if (act.videoUrl) {
+          videoSection.classList.remove('hidden');
+          videoDirectLink.href = act.videoUrl;
+        } else {
+          videoSection.classList.add('hidden');
+        }
+
+        sub1Title.textContent = act.option1Title;
+        sub1Grid.innerHTML = '';
+        act.options1.forEach(opt => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'option-pill';
+          btn.innerHTML = `<span>${opt.label}</span><span class="pill-price">${opt.price}</span>`;
+          if (opt.autoSelect) {
+            btn.classList.add('selected');
+            state.selectedOption1 = opt.value;
+          }
+          btn.addEventListener('click', () => {
+            sub1Grid.querySelectorAll('.option-pill').forEach(p => p.classList.remove('selected'));
+            btn.classList.add('selected');
+            state.selectedOption1 = opt.value;
+            updateConfirmState();
+          });
+          sub1Grid.appendChild(btn);
+        });
+
+        sub2Title.textContent = act.option2Title;
+        sub2Grid.className = act.options2.length === 1 ? 'pill-grid pill-grid-1' : 'pill-grid pill-grid-2';
+        sub2Grid.innerHTML = '';
+        act.options2.forEach(opt => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'option-pill center';
+          btn.textContent = opt.label;
+          if (opt.autoSelect) {
+            btn.classList.add('selected');
+            state.selectedOption2 = opt.value;
+          }
+          btn.addEventListener('click', () => {
+            sub2Grid.querySelectorAll('.option-pill').forEach(p => p.classList.remove('selected'));
+            btn.classList.add('selected');
+            state.selectedOption2 = opt.value;
+            updateConfirmState();
+          });
+          sub2Grid.appendChild(btn);
+        });
+
+        updateConfirmState();
+        detailScroll.scrollTop = 0;
+        goToStep(3);
+      }
+
+      document.querySelectorAll('.choice-card').forEach(card => {
+        card.addEventListener('click', function () {
+          openActivityDetail(this.getAttribute('data-activity'));
+        });
+      });
+
+      btnBackTo2.addEventListener('click', () => goToStep(2));
+
+      btnToggleEmbed.addEventListener('click', () => {
+        const act = ACTIVITIES[state.activityId];
+        if (!act || !act.embedUrl) return;
+        const isOpen = videoEmbedWrap.classList.toggle('open');
+        if (isOpen) {
+          videoIframe.src = act.embedUrl;
+          btnToggleEmbed.textContent = 'Hide Preview';
+        } else {
+          videoIframe.src = '';
+          btnToggleEmbed.textContent = 'Preview Here';
+        }
+      });
+
+      // --- STEP 3 -> STEP 4 ---
+      btnConfirmPlan.addEventListener('click', function () {
+        if (this.disabled) return;
+        const act = ACTIVITIES[state.activityId];
+        launchConfetti();
+
+        ticketSubtitle.textContent = act.subtitle;
+        cardPlaceVal.textContent = act.title;
+        cardOptionVal.textContent = state.selectedOption1;
+        cardTimeVal.textContent = state.selectedOption2;
+        cardTravelVal.textContent = act.travelShort;
+        cardGuestsVal.textContent = state.selectedGuests;
+        cardQuote.textContent = act.quote;
+
+        goToStep(4);
+      });
+
+      btnChangePlan.addEventListener('click', () => goToStep(2));
+
+      // --- SAVE & SHARE ---
+      async function generateCardCanvas() {
+        if (typeof html2canvas !== 'function') throw new Error('html2canvas not loaded');
+        return await html2canvas(invitationCard, {
+          scale: 3,
+          backgroundColor: null,
+          useCORS: true,
+          logging: false
+        });
+      }
+
+      btnSaveCard.addEventListener('click', async function () {
+        const orig = btnSaveCard.textContent;
+        btnSaveCard.textContent = 'Saving...';
+        btnSaveCard.disabled = true;
+        try {
+          const canvas = await generateCardCanvas();
+          const link = document.createElement('a');
+          link.download = `dec30-outing-${state.activityId}.png`;
+          link.href = canvas.toDataURL('image/png');
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          showToast('Outing pass saved to your device.');
+        } catch (err) {
+          console.error(err);
+          showToast('Could not save automatically — try taking a screenshot.');
+        } finally {
+          btnSaveCard.textContent = orig;
+          btnSaveCard.disabled = false;
+        }
+      });
+
+      btnShareCard.addEventListener('click', async function () {
+        const orig = btnShareCard.textContent;
+        btnShareCard.textContent = 'Preparing...';
+        btnShareCard.disabled = true;
+        const act = ACTIVITIES[state.activityId];
+        const shareMsg = `Our Dec 30, 2026 plan: ${act.title} — ${state.selectedOption1} (${state.selectedOption2}) · ${state.selectedGuests}`;
+
+        try {
+          const canvas = await generateCardCanvas();
+          canvas.toBlob(async (blob) => {
+            if (!blob) { fallbackShare(); return; }
+            const file = new File([blob], `dec30-outing-${state.activityId}.png`, { type: 'image/png' });
+            if (navigator.canShare && navigator.canShare({ files: [file] })) {
+              try {
+                await navigator.share({ title: 'Dec 30 Outing Pass', text: shareMsg, files: [file] });
+                showToast('Shared successfully.');
+              } catch (e) { if (e.name !== 'AbortError') fallbackShare(); }
+            } else if (navigator.share) {
+              try {
+                await navigator.share({ title: 'Dec 30 Outing Pass', text: shareMsg, url: window.location.href });
+                showToast('Shared successfully.');
+              } catch (e) { if (e.name !== 'AbortError') fallbackShare(); }
+            } else {
+              fallbackShare();
+            }
+            btnShareCard.textContent = orig;
+            btnShareCard.disabled = false;
+          }, 'image/png');
+        } catch (err) {
+          console.error(err);
+          fallbackShare();
+          btnShareCard.textContent = orig;
+          btnShareCard.disabled = false;
+        }
+      });
+
+      function fallbackShare() {
+        btnSaveCard.click();
+        showToast('Card saved — ready to send in chat.');
+      }
+    })();
+  </script>
+</body>
+</html>
